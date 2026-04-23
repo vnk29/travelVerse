@@ -1,0 +1,244 @@
+# Deployment Configuration Files
+
+This directory contains configuration files for deploying the Tourism Booking Platform to various platforms.
+
+## Files Included
+
+1. **vercel.json** - Vercel deployment configuration
+2. **netlify.toml** - Netlify deployment configuration
+3. **.env.example** - Environment variables template (create this locally)
+4. **.htaccess** - Apache configuration (included in project root)
+
+## Deployment Options
+
+### Option 1: Vercel Deployment
+
+**Prerequisites:**
+- Vercel account (https://vercel.com)
+- Git repository (GitHub, GitLab, or Bitbucket)
+
+**Steps:**
+
+1. Push your project to GitHub:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/yourusername/tourism-booking.git
+   git push -u origin main
+   ```
+
+2. Go to Vercel dashboard and create new project:
+   - Select your GitHub repository
+   - Framework: PHP
+   - Root Directory: ./
+
+3. Configure environment variables in Vercel dashboard:
+   - Go to Project Settings → Environment Variables
+   - Add all variables from `.env.example`:
+     - DB_HOST, DB_NAME, DB_USER, DB_PASSWORD
+     - GOOGLE_MAPS_API_KEY
+     - RAZORPAY_API_KEY, RAZORPAY_API_SECRET
+     - STRIPE_API_KEY, STRIPE_SECRET_KEY
+     - OPENWEATHER_API_KEY
+     - SENDGRID_API_KEY
+     - FROM_EMAIL, ADMIN_EMAIL
+
+4. Deploy:
+   - Click "Deploy"
+   - Vercel automatically builds and deploys on each push to main
+
+**Custom Domain:**
+- Go to Project Settings → Domains
+- Add your custom domain
+- Update DNS records as per Vercel instructions
+
+### Option 2: Netlify Deployment
+
+**Prerequisites:**
+- Netlify account (https://netlify.com)
+- Git repository (GitHub, GitLab, or Bitbucket)
+
+**Steps:**
+
+1. Push your project to GitHub (same as Vercel)
+
+2. Go to Netlify dashboard and create new site:
+   - Click "New site from Git"
+   - Select your repository
+   - Build command: Leave empty (PHP doesn't need build)
+   - Publish directory: ./
+
+3. Configure environment variables in Netlify:
+   - Go to Site Settings → Build & Deploy → Environment
+   - Add all variables from `.env.example`
+
+4. Deploy:
+   - Netlify automatically builds and deploys on each push to main
+
+**Custom Domain:**
+- Go to Site Settings → Domain management
+- Add your custom domain
+- Update DNS records
+
+### Option 3: Traditional VPS/Shared Hosting
+
+**Prerequisites:**
+- VPS with PHP 7.4+ and MySQL
+- SSH access
+- Git installed on server
+
+**Steps:**
+
+1. SSH into your server:
+   ```bash
+   ssh user@yourserver.com
+   ```
+
+2. Clone your repository:
+   ```bash
+   cd /var/www
+   git clone https://github.com/yourusername/tourism-booking.git
+   cd tourism-booking
+   ```
+
+3. Create `.env` file with production values:
+   ```bash
+   cp .env.example .env
+   nano .env  # Edit with your production values
+   ```
+
+4. Set up database:
+   ```bash
+   mysql -u username -p < migrations/schema.sql
+   ```
+
+5. Set file permissions:
+   ```bash
+   chown -R www-data:www-data /var/www/tourism-booking
+   chmod -R 755 /var/www/tourism-booking
+   chmod -R 777 /var/www/tourism-booking/cache
+   chmod 600 /var/www/tourism-booking/.env
+   ```
+
+6. Configure web server (Apache):
+   ```bash
+   sudo a2enmod rewrite
+   sudo systemctl restart apache2
+   ```
+
+7. Configure SSL certificate (Let's Encrypt):
+   ```bash
+   sudo apt install certbot python3-certbot-apache
+   sudo certbot --apache -d yourdomain.com
+   ```
+
+## Environment Variables
+
+Create a `.env` file with these variables:
+
+```env
+# Database
+DB_HOST=localhost
+DB_NAME=tourism_db
+DB_USER=tourism_user
+DB_PASSWORD=secure_password
+
+# Google Maps
+GOOGLE_MAPS_API_KEY=your_key_here
+
+# Payment Gateway (choose one or both)
+RAZORPAY_API_KEY=your_key
+RAZORPAY_API_SECRET=your_secret
+STRIPE_API_KEY=your_key
+STRIPE_SECRET_KEY=your_secret
+
+# Weather API
+OPENWEATHER_API_KEY=your_key
+
+# Email Service
+EMAIL_SERVICE=php  # or 'sendgrid'
+SENDGRID_API_KEY=your_key
+FROM_EMAIL=noreply@yourdomain.com
+ADMIN_EMAIL=admin@yourdomain.com
+```
+
+## Post-Deployment Checklist
+
+- [ ] Database is properly configured and accessible
+- [ ] All API keys are set in environment variables
+- [ ] `.env` file is NOT committed to git repository
+- [ ] File permissions are correct (cache directory writable)
+- [ ] HTTPS is enabled (SSL certificate installed)
+- [ ] Database backups are scheduled
+- [ ] Email service is working (send test email)
+- [ ] Payment gateway is in production mode (not sandbox)
+- [ ] Custom domain is configured
+- [ ] DNS is pointing to correct server
+- [ ] Monitoring/alerts are set up
+- [ ] CDN is configured for static assets (optional)
+
+## Monitoring & Maintenance
+
+### Logging
+- Check PHP error logs: `/var/log/php/error.log`
+- Check web server logs: `/var/log/apache2/access.log`
+- Check application logs in `logs/` directory
+
+### Database Backups
+Set up automated backups:
+```bash
+# Backup script
+mysqldump -u user -p database > backup_$(date +%Y%m%d_%H%M%S).sql
+```
+
+### Performance
+- Monitor server resources (CPU, RAM, disk)
+- Check database query performance
+- Review API rate limits (Google Maps, etc.)
+- Monitor email delivery rates
+
+## Troubleshooting
+
+### Common Issues
+
+**Issue: 502 Bad Gateway on Vercel**
+- Check PHP version compatibility
+- Verify database connection string
+- Check for fatal PHP errors in logs
+
+**Issue: Environment variables not loading**
+- Verify `.env` file permissions
+- Restart application after adding variables
+- Check if using `getenv()` correctly
+
+**Issue: Emails not sending**
+- Verify SendGrid API key (if using SendGrid)
+- Check PHP mail settings
+- Review email logs
+
+**Issue: Database connection errors**
+- Verify connection string
+- Check if database server is accessible
+- Verify user credentials and permissions
+
+## Support
+
+For deployment issues, check:
+1. Platform-specific documentation
+2. PHP documentation
+3. Database documentation
+4. API provider documentation
+5. Server error logs
+
+## Security Notes
+
+- Never commit `.env` file to git
+- Use strong database passwords
+- Keep API keys secure
+- Use HTTPS everywhere
+- Regular security updates
+- Monitor for suspicious activities
+- Implement rate limiting
+- Regular backups

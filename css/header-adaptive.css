@@ -1,0 +1,892 @@
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    ADAPTIVE HEADER STYLES FOR ALL PAGES                     ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+
+/* ============================================================================ */
+/* BASE NAVBAR STYLES */
+/* ============================================================================ */
+
+.navbar {
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  transition: transform 0.3s ease;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+.nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.nav-link.active {
+  font-weight: 600;
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 0.25rem 0.5rem;
+  transition: all 0.3s ease;
+}
+
+/* ============================================================================ */
+/* HOME PAGE - TRANSPARENT OVERLAY ON HERO */
+/* ============================================================================ */
+
+body.page-home .navbar,
+body.page-index .navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+body.page-home .navbar.scrolled,
+body.page-index .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.page-home .navbar-brand,
+body.page-index .navbar-brand {
+  color: #fff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-home .navbar.scrolled .navbar-brand,
+body.page-index .navbar.scrolled .navbar-brand {
+  color: var(--purple-accent) !important;
+  text-shadow: none;
+}
+
+body.page-home .navbar-brand span,
+body.page-index .navbar-brand span {
+  color: #fff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-home .navbar.scrolled .navbar-brand span,
+body.page-index .navbar.scrolled .navbar-brand span {
+  color: var(--purple-accent) !important;
+  text-shadow: none;
+}
+
+body.page-home .nav-link,
+body.page-index .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-home .navbar.scrolled .nav-link,
+body.page-index .navbar.scrolled .nav-link {
+  color: var(--dark) !important;
+}
+
+body.page-home .nav-link::after,
+body.page-index .nav-link::after {
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.8));
+}
+
+body.page-home .navbar.scrolled .nav-link::after,
+body.page-index .navbar.scrolled .nav-link::after {
+  background: linear-gradient(90deg, var(--vibrant-blue), var(--purple-accent));
+}
+
+body.page-home .navbar-toggler,
+body.page-index .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-home .navbar-toggler-icon,
+body.page-index .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-home .navbar.scrolled .navbar-toggler-icon,
+body.page-index .navbar.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.55)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-home .btn-primary,
+body.page-index .btn-primary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+body.page-home .navbar.scrolled .btn-primary,
+body.page-index .navbar.scrolled .btn-primary {
+  background: linear-gradient(135deg, var(--vibrant-blue), var(--purple-accent));
+  border: none;
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* TOURS PAGES - TRANSPARENT OVERLAY THAT MERGES NATURALLY */
+/* ============================================================================ */
+
+body.page-tours .navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+body.page-tours .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.page-tours .navbar-brand {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-tours .navbar.scrolled .navbar-brand {
+  color: var(--purple-accent) !important;
+  text-shadow: none;
+}
+
+body.page-tours .navbar-brand span {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-tours .navbar.scrolled .navbar-brand span {
+  color: var(--purple-accent) !important;
+  text-shadow: none;
+}
+
+body.page-tours .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-tours .navbar.scrolled .nav-link {
+  color: var(--dark) !important;
+}
+
+body.page-tours .nav-link:hover {
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+body.page-tours .navbar.scrolled .nav-link:hover {
+  color: var(--vibrant-blue) !important;
+}
+
+body.page-tours .nav-link::after {
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.8));
+}
+
+body.page-tours .navbar.scrolled .nav-link::after {
+  background: linear-gradient(90deg, var(--vibrant-blue), var(--purple-accent));
+}
+
+body.page-tours .nav-link.active {
+  font-weight: 700;
+}
+
+body.page-tours .nav-link.active::after {
+  width: 80%;
+}
+
+body.page-tours .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-tours .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-tours .navbar.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.55)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-tours .btn-primary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+body.page-tours .navbar.scrolled .btn-primary {
+  background: linear-gradient(135deg, var(--vibrant-blue), var(--purple-accent));
+  border: none;
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* PLACES/DESTINATIONS PAGES - TRANSPARENT OVERLAY THAT MERGES NATURALLY */
+/* ============================================================================ */
+
+body.page-places .navbar,
+body.page-destinations .navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+body.page-places .navbar.scrolled,
+body.page-destinations .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.page-places .navbar-brand,
+body.page-destinations .navbar-brand {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-places .navbar.scrolled .navbar-brand,
+body.page-destinations .navbar.scrolled .navbar-brand {
+  color: var(--cyan) !important;
+  text-shadow: none;
+}
+
+body.page-places .navbar-brand span,
+body.page-destinations .navbar-brand span {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-places .navbar.scrolled .navbar-brand span,
+body.page-destinations .navbar.scrolled .navbar-brand span {
+  color: var(--cyan) !important;
+  text-shadow: none;
+}
+
+body.page-places .nav-link,
+body.page-destinations .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-places .navbar.scrolled .nav-link,
+body.page-destinations .navbar.scrolled .nav-link {
+  color: var(--dark) !important;
+}
+
+body.page-places .nav-link:hover,
+body.page-destinations .nav-link:hover {
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+body.page-places .navbar.scrolled .nav-link:hover,
+body.page-destinations .navbar.scrolled .nav-link:hover {
+  color: var(--cyan) !important;
+}
+
+body.page-places .nav-link::after,
+body.page-destinations .nav-link::after {
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.8));
+}
+
+body.page-places .navbar.scrolled .nav-link::after,
+body.page-destinations .navbar.scrolled .nav-link::after {
+  background: linear-gradient(90deg, var(--cyan), var(--sky));
+}
+
+body.page-places .nav-link.active,
+body.page-destinations .nav-link.active {
+  font-weight: 700;
+}
+
+body.page-places .nav-link.active::after,
+body.page-destinations .nav-link.active::after {
+  width: 80%;
+}
+
+body.page-places .navbar-toggler,
+body.page-destinations .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-places .navbar-toggler-icon,
+body.page-destinations .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-places .navbar.scrolled .navbar-toggler-icon,
+body.page-destinations .navbar.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.55)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-places .btn-primary,
+body.page-destinations .btn-primary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+body.page-places .navbar.scrolled .btn-primary,
+body.page-destinations .navbar.scrolled .btn-primary {
+  background: linear-gradient(135deg, var(--cyan), var(--sky));
+  border: none;
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* ABOUT PAGE - TRANSPARENT OVERLAY THAT MERGES NATURALLY */
+/* ============================================================================ */
+
+body.page-about .navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+body.page-about .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.page-about .navbar-brand {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-about .navbar.scrolled .navbar-brand {
+  color: var(--purple-accent) !important;
+  text-shadow: none;
+}
+
+body.page-about .navbar-brand span {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-about .navbar.scrolled .navbar-brand span {
+  color: var(--purple-accent) !important;
+  text-shadow: none;
+}
+
+body.page-about .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-about .navbar.scrolled .nav-link {
+  color: var(--dark) !important;
+}
+
+body.page-about .nav-link:hover {
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+body.page-about .navbar.scrolled .nav-link:hover {
+  color: var(--purple-accent) !important;
+}
+
+body.page-about .nav-link::after {
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.8));
+}
+
+body.page-about .navbar.scrolled .nav-link::after {
+  background: linear-gradient(90deg, var(--purple-accent), var(--vibrant-blue));
+}
+
+body.page-about .nav-link.active {
+  font-weight: 700;
+}
+
+body.page-about .nav-link.active::after {
+  width: 80%;
+}
+
+body.page-about .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-about .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-about .navbar.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.55)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-about .btn-primary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+body.page-about .navbar.scrolled .btn-primary {
+  background: linear-gradient(135deg, var(--purple-accent), var(--vibrant-blue));
+  border: none;
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* USER PAGES - DARK THEME WITH GLASSMORPHISM */
+/* ============================================================================ */
+
+body.page-user .navbar {
+  background: rgba(15, 23, 42, 0.8) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.page-user .navbar.scrolled {
+  background: rgba(15, 23, 42, 0.95) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.page-user .navbar-brand {
+  color: #fff !important;
+}
+
+body.page-user .navbar-brand span {
+  color: #fff !important;
+}
+
+body.page-user .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-user .nav-link:hover {
+  color: #fff !important;
+}
+
+body.page-user .nav-link::after {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+body.page-user .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-user .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-user .btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  color: #fff;
+}
+
+body.page-user .dropdown-menu {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.page-user .dropdown-item {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.page-user .dropdown-item:hover {
+  background: rgba(102, 126, 234, 0.2);
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* ADMIN PAGES - DARK THEME WITH RED ACCENT */
+/* ============================================================================ */
+
+body.page-admin .navbar {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.95) 95%, var(--danger) 95%, var(--danger-light) 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.page-admin .navbar-brand {
+  color: #fff !important;
+}
+
+body.page-admin .navbar-brand span {
+  color: #fff !important;
+}
+
+body.page-admin .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-admin .nav-link:hover {
+  color: var(--danger-light) !important;
+}
+
+body.page-admin .nav-link::after {
+  background: linear-gradient(90deg, var(--danger), var(--danger-light));
+}
+
+body.page-admin .btn-primary {
+  background: linear-gradient(135deg, var(--danger), var(--danger-light));
+  border: none;
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* CHECKOUT PAGE - TRANSPARENT OVERLAY THAT MERGES NATURALLY */
+/* ============================================================================ */
+
+body.page-checkout .navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+body.page-checkout .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.page-checkout .navbar-brand {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-checkout .navbar.scrolled .navbar-brand {
+  color: var(--secondary) !important;
+  text-shadow: none;
+}
+
+body.page-checkout .navbar-brand span {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.page-checkout .navbar.scrolled .navbar-brand span {
+  color: var(--secondary) !important;
+  text-shadow: none;
+}
+
+body.page-checkout .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.page-checkout .navbar.scrolled .nav-link {
+  color: var(--dark) !important;
+}
+
+body.page-checkout .nav-link:hover {
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+body.page-checkout .navbar.scrolled .nav-link:hover {
+  color: var(--secondary) !important;
+}
+
+body.page-checkout .nav-link::after {
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.8));
+}
+
+body.page-checkout .navbar.scrolled .nav-link::after {
+  background: linear-gradient(90deg, var(--secondary), var(--secondary-light));
+}
+
+body.page-checkout .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.page-checkout .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-checkout .navbar.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.55)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.page-checkout .btn-primary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+body.page-checkout .navbar.scrolled .btn-primary {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  border: none;
+  color: #fff;
+}
+
+/* ============================================================================ */
+/* PAGE PADDING FOR FIXED HEADERS */
+/* ============================================================================ */
+
+/* Global fix: Add padding-top to body when navbar is fixed-top (all pages except home) */
+/* This ensures content is not hidden behind the fixed header */
+body:not(.page-home):not(.page-index):not(.page-auth) {
+  padding-top: 80px !important;
+}
+
+/* Override for pages that have their own hero sections with padding */
+body.page-tours,
+body.page-places,
+body.page-destinations,
+body.page-about,
+body.page-checkout {
+  padding-top: 0 !important;
+}
+
+/* Ensure pages with absolute headers have proper top padding */
+body.page-tours > section:first-child,
+body.page-tours > .hero:first-child,
+body.page-places > section:first-child,
+body.page-places > .hero:first-child,
+body.page-destinations > section:first-child,
+body.page-destinations > .hero:first-child,
+body.page-about > section:first-child,
+body.page-about > .hero:first-child,
+body.page-about > .about-hero:first-child,
+body.page-checkout > section:first-child,
+body.page-checkout > .hero:first-child {
+  padding-top: 100px !important;
+}
+
+/* User pages - ensure main content has proper spacing */
+body.page-user > main,
+body.page-user > .container:first-of-type,
+body.page-user > header:first-of-type {
+  padding-top: 20px !important;
+}
+
+/* Admin pages - ensure main content has proper spacing */
+body.page-admin > main,
+body.page-admin > .container:first-of-type,
+body.page-admin > .admin-header:first-of-type {
+  padding-top: 20px !important;
+}
+
+/* General fix for any page with fixed header - ensure first main/container/section has spacing */
+body:not(.page-home):not(.page-index) > main:first-child,
+body:not(.page-home):not(.page-index) > .container:first-of-type:not(.navbar .container),
+body:not(.page-home):not(.page-index) > section:first-child:not(.hero),
+body:not(.page-home):not(.page-index) > header:first-of-type:not(.hero) {
+  padding-top: 20px !important;
+}
+
+/* ============================================================================ */
+/* RESPONSIVE ADJUSTMENTS */
+/* ============================================================================ */
+
+@media (max-width: 768px) {
+  /* Make headers solid on mobile for better visibility */
+  body.page-home .navbar,
+  body.page-index .navbar,
+  body.page-tours .navbar,
+  body.page-places .navbar,
+  body.page-destinations .navbar,
+  body.page-about .navbar,
+  body.page-checkout .navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    position: fixed !important;
+  }
+
+  body.page-home .navbar-brand,
+  body.page-index .navbar-brand,
+  body.page-tours .navbar-brand,
+  body.page-places .navbar-brand,
+  body.page-destinations .navbar-brand,
+  body.page-about .navbar-brand,
+  body.page-checkout .navbar-brand {
+    color: var(--purple-accent) !important;
+    text-shadow: none;
+  }
+
+  body.page-home .navbar-brand span,
+  body.page-index .navbar-brand span,
+  body.page-tours .navbar-brand span,
+  body.page-places .navbar-brand span,
+  body.page-destinations .navbar-brand span,
+  body.page-about .navbar-brand span,
+  body.page-checkout .navbar-brand span {
+    color: var(--purple-accent) !important;
+    text-shadow: none;
+  }
+
+  body.page-home .nav-link,
+  body.page-index .nav-link,
+  body.page-tours .nav-link,
+  body.page-places .nav-link,
+  body.page-destinations .nav-link,
+  body.page-about .nav-link,
+  body.page-checkout .nav-link {
+    color: var(--dark) !important;
+  }
+
+  body.page-home .nav-link::after,
+  body.page-index .nav-link::after,
+  body.page-tours .nav-link::after,
+  body.page-places .nav-link::after,
+  body.page-destinations .nav-link::after,
+  body.page-about .nav-link::after,
+  body.page-checkout .nav-link::after {
+    background: linear-gradient(90deg, var(--vibrant-blue), var(--purple-accent));
+  }
+  
+  /* Adjust padding for mobile */
+  body:not(.page-home):not(.page-index) {
+    padding-top: 70px !important;
+  }
+  
+  body.page-tours > section:first-child,
+  body.page-tours > .hero:first-child,
+  body.page-places > section:first-child,
+  body.page-places > .hero:first-child,
+  body.page-destinations > section:first-child,
+  body.page-destinations > .hero:first-child,
+  body.page-about > section:first-child,
+  body.page-about > .hero:first-child,
+  body.page-about > .about-hero:first-child,
+  body.page-checkout > section:first-child,
+  body.page-checkout > .hero:first-child {
+    padding-top: 80px !important;
+  }
+  
+  /* Mobile adjustments for user and admin pages */
+  body.page-user > main,
+  body.page-user > .container:first-of-type,
+  body.page-user > header:first-of-type {
+    padding-top: 10px !important;
+  }
+  
+  body.page-admin > main,
+  body.page-admin > .container:first-of-type,
+  body.page-admin > .admin-header:first-of-type {
+    padding-top: 10px !important;
+  }
+}
+
+/* ============================================================================ */
+/* SMOOTH SCROLL BEHAVIOR */
+/* ============================================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================================ */
+/* NAVBAR ANIMATION ON SCROLL */
+/* ============================================================================ */
+
+.navbar {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================================================ */
+/* ACTIVE LINK INDICATOR */
+/* ============================================================================ */
+
+.nav-link.active::after {
+  width: 80% !important;
+}
+
+/* ============================================================================ */
+/* BUTTON HOVER EFFECTS */
+/* ============================================================================ */
+
+.navbar .btn-primary {
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.navbar .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* ============================================================================ */
+/* DROPDOWN MENU STYLING */
+/* ============================================================================ */
+
+.dropdown-menu {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+}
+
+.dropdown-item {
+  border-radius: 8px;
+  margin: 0.25rem 0;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+  transform: translateX(5px);
+}
+

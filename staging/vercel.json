@@ -1,0 +1,23 @@
+{
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "env": {
+    "DB_HOST": "@db_host",
+    "DB_NAME": "@db_name",
+    "DB_USER": "@db_user",
+    "DB_PASSWORD": "@db_password",
+    "GOOGLE_MAPS_API_KEY": "@google_maps_key",
+    "RAZORPAY_API_KEY": "@razorpay_key",
+    "RAZORPAY_API_SECRET": "@razorpay_secret",
+    "STRIPE_API_KEY": "@stripe_key",
+    "STRIPE_SECRET_KEY": "@stripe_secret",
+    "OPENWEATHER_API_KEY": "@weather_key",
+    "SENDGRID_API_KEY": "@sendgrid_key",
+    "FROM_EMAIL": "@from_email",
+    "ADMIN_EMAIL": "@admin_email"
+  },
+  "framework": "php",
+  "public": "./",
+  "outputDirectory": "./",
+  "cleanUrls": true
+}

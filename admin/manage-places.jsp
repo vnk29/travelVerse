@@ -1,0 +1,1 @@
+<%@ page language=\"java\" contentType=\"text/html; charset=UTF-8\" pageEncoding=\"UTF-8\"%>\n<html><head><title>Manage Places</title></head><body><h1>Manage Tourist Places</h1></body></html>

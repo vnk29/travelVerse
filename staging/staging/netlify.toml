@@ -1,0 +1,54 @@
+[build]
+command = "echo 'PHP application - no build needed'"
+publish = "/"
+
+[build.environment]
+PHP_VERSION = "7.4"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "SAMEORIGIN"
+X-Content-Type-Options = "nosniff"
+X-XSS-Protection = "1; mode=block"
+
+[[redirects]]
+from = "/index.html"
+to = "/index.php"
+status = 200
+
+[[redirects]]
+from = "/tours/:slug"
+to = "/tours/tour-details.php?slug=:slug"
+status = 200
+
+[[redirects]]
+from = "/places/:slug"
+to = "/places/place-details.php?slug=:slug"
+status = 200
+
+[[redirects]]
+from = "/admin/*"
+to = "/admin/index.php"
+status = 200
+
+# Cache configuration
+[[headers]]
+for = "/css/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/js/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/images/*"
+[headers.values]
+Cache-Control = "public, max-age=86400"
+
+[[headers]]
+for = "/*.php"
+[headers.values]
+Cache-Control = "no-cache, no-store, must-revalidate"
